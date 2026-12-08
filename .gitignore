@@ -14,6 +14,8 @@ build/
 input.txt
 output.txt
 
-# OS
+# OS & Editor / Tooling
 .DS_Store
 Thumbs.db
+.vscode/
+.clangd
