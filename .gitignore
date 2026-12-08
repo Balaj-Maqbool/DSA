@@ -1,0 +1,19 @@
+# Compiled binaries & build artifacts
+*.exe
+*.out
+*.o
+*.obj
+*.pdb
+*.ilk
+*.dSYM/
+*.output
+output/
+build/
+
+# Local test I/O files
+input.txt
+output.txt
+
+# OS
+.DS_Store
+Thumbs.db
