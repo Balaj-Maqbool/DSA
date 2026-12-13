@@ -2,8 +2,6 @@
 #include <limits>
 using namespace std;
 
-
-
 int main()
 {
 
@@ -35,7 +33,7 @@ int main()
     // '\n';
 
     // int age = 20;
-    // cin >> age ;
+    // cin >> age;
     // cout << age << "\n";
 
     // ==== Type casting (Implicit / Explicit) ====
@@ -46,12 +44,30 @@ int main()
     // double num2 = 5;
     // double dec2 = 2.0f;
 
-    // int result =  num2 / dec2;
+    // int result = num2 / dec2;
     // cout << result << "\n";
 
-    char ch1 = 'a';
-    int num1 = ch1;
-    cout << (num1 == ch1) << endl;
+    // char ch1 = 'a';
+    // int num3 = ch1;
+    // cout << (num3 == ch1) << endl;
 
+    // ==== Data Type Modifiers
+
+    cout << " Size of int : " << sizeof(long long int) << endl;
+    cout << " Size of short : " << sizeof(short) << endl;
+    cout << " Size of long : " << sizeof(long) << endl;
+    cout << " Size of float : " << sizeof(float) << endl;
+
+    cout << " Size of double : " << sizeof(double) << endl;
+    cout << " Size of long long : " << sizeof(long long) << endl;
+
+    cout << "unsigned variable : " << unsigned(-10)
+         << " and signed : " << signed(10) << endl;
+
+    // unsigned is only for 0 and  positive numbers
+    cout << "int  max signed: " << std::numeric_limits<signed int>::max()
+         << '\n';
+    cout << "int  max unsigned: " << std::numeric_limits<unsigned int>::max()
+         << '\n';
     return 0;
 }

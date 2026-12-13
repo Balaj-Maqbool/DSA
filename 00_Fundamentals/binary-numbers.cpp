@@ -34,12 +34,12 @@ long long binToDecimal(long long binNum)
 
 int main()
 {
-    long long decNum;
-    cout << "Enter a whole number from 0 to n : ";
-    cin >> decNum;
-    long long binNum = decToBinary(decNum);
-    cout << "\n The binary equivalent of " << decNum << " is: " << binNum
-         << endl;
+    // long long decNum;
+    // cout << "Enter a whole number from 0 to n : ";
+    // cin >> decNum;
+    // long long binNum = decToBinary(decNum);
+    // cout << "\n The binary equivalent of " << decNum << " is: " << binNum
+    //      << endl;
 
     long long binNum1;
     cout << "Enter a Binary number from using only 0s and 1s : ";
