@@ -88,13 +88,63 @@ void getAllPrimaryNums(int nthNum)
     return;
 }
 
+long long digitCountOfNum(long long num)
+{
+    long long digitCount = 1LL;
+    while (num != 0)
+    {
+        digitCount *= 10LL;
+        num = num / 10LL;
+    }
+    return digitCount;
+}
+
+long long reverseOfNum(long long num)
+{
+    long long reversed = 0;
+    while (num != 0)
+    {
+
+        int lastDigit = num % 10;
+        reversed = reversed * 10 + lastDigit;
+        num /= 10;
+    }
+    return reversed;
+    ;
+
+    // long long digitSum = 0;
+    // long long pow = digitCountOfNum(num) / 10;
+    // while (num != 0)
+    // {
+    //     int lastDigit = num % 10;
+    //     digitSum += (lastDigit * pow);
+    //     num = num / 10;
+    //     pow /= 10;
+    // }
+    // return digitSum;
+}
+
+bool isEven(long long num) { return (num & 1) == 0; }
 int main()
 {
+
+    // cout << digitCountOfNum(123456) << endl;
 
     int num;
     cout << "Enter a number from 0 to n: ";
     cin >> num;
-    getAllPrimaryNums(num);
+    bool res = isEven(num);
+    switch (res)
+    {
+    case 1:
+        cout << num << " Is Even " << endl;
+        break;
+    case 0:
+        cout << num << " Is NOT Even " << endl;
+        break;
+    }
+
+    // getAllPrimaryNums(num);
 
     //  bool res = isPrime(num);
     //  if (res)
@@ -106,9 +156,9 @@ int main()
     // __int64 seq = nthFib(n);
     // cout << "Fibonnaci sequence upto " << n << " is " << seq << endl;
 
-    // int num = 12345;
-    // int res = getDigitSum(num);
-    // cout << "Sum of digits of " << num << " is" << res << endl;
+    // long long num = -123456789;
+    // long long res = reverseOfNum(num);
+    // cout << "Reverse of " << num << " is : " << res << endl;
 
     return 0;
 }

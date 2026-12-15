@@ -30,16 +30,7 @@ int main()
     cout << "a && b = " << (a && b) << endl;
     cout << "a || b = " << (a || b) << endl;
     cout << "!a = " << !a << endl;
-
-    // Bitwise operators
-    // cout << "\nBitwise operators:" << endl;
-    // cout << "a & b = " << (a & b) << endl;
-    // cout << "a | b = " << (a | b) << endl;
-    // cout << "a ^ b = " << (a ^ b) << endl;
-    // cout << "~a = " << ~a << endl;
-    // cout << "a << b = " << (a << b) << endl;
-    // cout << "a >> b = " << (a >> b) << endl;
-
+    
     // Assignment operators
     cout << "\nAssignment operators:" << endl;
     int c = 10;
