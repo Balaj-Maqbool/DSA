@@ -127,3 +127,61 @@ From slowest/buggy drafts to the fastest final version in `bitwise-operators.cpp
 - Loops `exp` times multiplying `result *= base` -> takes `exp` steps (`O(exp)`).
 - Small cleanup note: the `if (base > 0 && exp == 0)` check isn't needed because `result` already starts at `1` and a loop `i < 0` runs `0` times, returning `1` automatically.
 - Watch out for overflow: powers grow very fast and easily exceed `unsigned long long` when `exp` is large.
+
+
+---
+
+## 7. Main Bitwise Tricks & How They Work (Easy Guide)
+
+> Tip: For shifts past bit 30, always use `1ULL << i` instead of `1 << i`.
+
+### 1. Check Even or Odd: `(n & 1)`
+- **How it works:** All bit positions except the last one (`... 8, 4, 2`) are even numbers. Only the rightmost bit (`1`s place) decides if a number is even (`0`) or odd (`1`). Doing `& 1` ignores every bit except the last one.
+- **Example:** `6` (`0110`) `& 0001` = `0` (even) | `7` (`0111`) `& 0001` = `1` (odd).
+
+### 2. Read / Check the `i`-th Bit (0-indexed from right): `(n >> i) & 1`
+- **How it works:** Shift `n` right `i` times so the bit you want slides into the rightmost spot, then `& 1` to grab just that bit (`0` or `1`).
+- **Example:** Check bit `2` of `5` (`0101`): `0101 >> 2` becomes `0001`, then `0001 & 1` = **`1`**.
+
+### 3. Turn ON (Set) the `i`-th Bit: `n | (1 << i)`
+- **How it works:** `1 << i` creates a mask with `1` only at position `i` and `0`s everywhere else. Using `|` keeps all existing bits and forces position `i` to `1`.
+- **Example:** Turn on bit `1` of `5` (`0101`): `1 << 1` = `0010`, so `0101 | 0010` = `0111` (**`7`**).
+
+### 4. Turn OFF (Clear) the `i`-th Bit: `n & ~(1 << i)`
+- **How it works:** `1 << i` puts `1` at position `i`. Flipping it with `~` gives all `1`s *except* a `0` at position `i`. Doing `&` keeps every other bit unchanged and wipes position `i` to `0`.
+- **Example:** Turn off bit `2` of `7` (`0111`): `~(0100)` = `...1011`, so `0111 & ...1011` = `0011` (**`3`**).
+
+### 5. Flip (Toggle) the `i`-th Bit: `n ^ (1 << i)`
+- **How it works:** XOR with `1` flips a bit (`0 -> 1`, `1 -> 0`), while XOR with `0` leaves a bit alone.
+- **Example:** Flip bit `1` of `5` (`0101`): `0101 ^ 0010` = `0111` (`7`). Do it again: `0111 ^ 0010` = `0101` (`5`).
+
+### 6. Remove the Rightmost `1` Bit: `n & (n - 1)`
+- **How it works:** Subtracting `1` flips the rightmost `1` to `0` and turns all `0`s after it into `1`s, while leaving everything to the left untouched. Doing `&` wipes that rightmost `1` (and trailing bits) to `0`.
+- **Example:** `12` (`1100`) and `11` (`1011`) -> `1100 & 1011` = `1000` (**`8`**).
+- **Two huge uses in DSA:**
+  1. **Power of 2 (`n > 0 && (n & (n - 1)) == 0`):** If removing one `1` bit leaves `0`, the number only had one `1` bit!
+  2. **Count how many `1` bits `n` has:**
+     ```cpp
+     int count = 0;
+     while (n > 0) {
+         n = n & (n - 1); // drops one '1' bit each step
+         count++;
+     }
+     ```
+     Instead of checking all 32 bits, the loop runs **only as many times as there are `1`s**!
+
+### 7. Keep ONLY the Rightmost `1` Bit: `n & (-n)`
+- **How it works:** Because `-n = ~n + 1`, flipping `n` turns trailing `0`s into `1`s, and `+ 1` carries right up to the original rightmost `1` bit. That makes the rightmost `1` bit match in both `n` and `-n`, while every bit to its left is opposite. So `&` leaves *only* that rightmost `1` bit.
+- **Example:** `12` (`1100`) `& -12` (`...0100`) = `0100` (**`4`**).
+
+### 8. Find the Unique Number Using XOR (`^`)
+- **How it works:** Every number XORed with itself cancels to `0` (`a ^ a = 0`), and `0 ^ x = x`. Order doesn't matter.
+- **Example:** `4 ^ 1 ^ 2 ^ 1 ^ 2` = `4 ^ (1 ^ 1) ^ (2 ^ 2)` = `4 ^ 0 ^ 0` = **`4`**.
+
+### 9. Fast Multiply / Divide by Powers of 2
+- `n << 1` doubles `n` (`n * 2`), `n << k` = `n * 2^k`.
+- `n >> 1` halves `n` (`n / 2`), `n >> k` = `n / 2^k` (for `n >= 0`).
+
+### 10. Swap Two Numbers Without a Extra Variable (`^`)
+- `a = a ^ b; b = a ^ b; a = a ^ b;`
+- *Watch out:* In real code just use `swap(a, b)`. Never use the XOR swap if `a` and `b` point to the exact same variable, because `a ^ a` wipes it to `0`!
