@@ -130,19 +130,19 @@ int main()
 
     // cout << digitCountOfNum(123456) << endl;
 
-    int num;
-    cout << "Enter a number from 0 to n: ";
-    cin >> num;
-    bool res = isEven(num);
-    switch (res)
-    {
-    case 1:
-        cout << num << " Is Even " << endl;
-        break;
-    case 0:
-        cout << num << " Is NOT Even " << endl;
-        break;
-    }
+    // int num;
+    // cout << "Enter a number from 0 to n: ";
+    // cin >> num;
+    // bool res = isEven(num);
+    // switch (res)
+    // {
+    // case true:
+    //     cout << num << " Is Even " << endl;
+    //     break;
+    // case false:
+    //     cout << num << " Is NOT Even " << endl;
+    //     break;
+    // }
 
     // getAllPrimaryNums(num);
 
@@ -156,9 +156,10 @@ int main()
     // __int64 seq = nthFib(n);
     // cout << "Fibonnaci sequence upto " << n << " is " << seq << endl;
 
-    // long long num = -123456789;
-    // long long res = reverseOfNum(num);
-    // cout << "Reverse of " << num << " is : " << res << endl;
+    long long num = 121;
+    long long res = reverseOfNum(num);
+    cout << (num == res) << endl;
+    cout << "Reverse of " << num << " is : " << res << endl;
 
     return 0;
 }

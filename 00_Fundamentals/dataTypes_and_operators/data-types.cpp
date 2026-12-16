@@ -1,3 +1,4 @@
+#include <climits>
 #include <iostream>
 #include <limits>
 using namespace std;
@@ -69,5 +70,12 @@ int main()
          << '\n';
     cout << "int  max unsigned: " << std::numeric_limits<unsigned int>::max()
          << '\n';
+
+    cout << INT_MAX << endl;
+    cout << INT_MIN << endl;
+    cout << LONG_MAX << endl;
+    cout << LONG_MIN << endl;
+    cout << LONG_LONG_MAX << endl;
+    cout << LONG_LONG_MIN << endl;
     return 0;
 }

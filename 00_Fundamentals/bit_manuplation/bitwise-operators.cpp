@@ -49,7 +49,7 @@ int main()
             cout << num << " is  not a Power of 2 " << endl;
         }
     }
-    
+
     return 0;
 }
 
@@ -70,14 +70,11 @@ bool isNumberPowerOfTwo(unsigned long long num)
     // }
     // return false;
 
-    // if (num == 1ULL)
-    // {
-    //     return true;
-    // }
+    // return num == 1
 
     // unsigned long long p = 0ULL;
     // unsigned long long guess = 2ULL << p;
-    // while (guess <= num)
+    // while (guess <= num && guess>0)
     // {
     //     if (guess == num)
     //     {
@@ -88,18 +85,16 @@ bool isNumberPowerOfTwo(unsigned long long num)
     // }
     // return false;
 
-    // unsigned long long p = 1;
-    // unsigned long long guess = 2 * p;
+    // unsigned long long guess = 2 * 1;
     // while (guess <= num)
     // {
     //     if (guess == num)
     //     {
     //         return true;
     //     }
-    //     p *= 2;
-    //     guess = 2 * p;
+    //     guess = 2 * guess;
     // }
-    // return false;
+    // return num ==1;
 
     // if (num == 0)
     // {
