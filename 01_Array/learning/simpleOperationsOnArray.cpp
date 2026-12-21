@@ -33,7 +33,7 @@ void showArray(int arr[], int size)
 
 void reverseTheArray(int arr[], int size)
 {
-
+ // two pointers
     for (int i = 0; i < size / 2; i++)
     {
         int start = i;
