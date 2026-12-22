@@ -39,6 +39,10 @@ class Solution
     {
         int result = nums[0];
         const int length = nums.size();
+        if (length <= 2)
+        {
+            return 0;
+        }
         for (int i = 1; i < length; i++)
         {
             result ^= nums[i];
@@ -50,7 +54,7 @@ class Solution
 int main()
 {
     Solution s;
-    vector<int> nums = {892, 1,  1, 0,100,892,100};
+    vector<int> nums = {89, 100,100};
     cout << s.singleNumber(nums) << endl;
     return 0;
 }
